@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India TestPrep | ₹10 Mock Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="home-screen">
+            <h1>India TestPrep</h1>
+            <p>Physics Class 10: Chapter 1 (Light)</p>
+            <div class="price-badge">Price: ₹10</div>
+            <button id="pay-btn">Unlock Test Now</button>
+        </div>
+
+        <div id="quiz-screen" style="display:none;">
+            <div id="status-bar">Question <span id="q-number">1</span> of 5</div>
+            <div id="question-container">
+                <h3 id="question-text">Loading your AI-generated test...</h3>
+                <div id="options-list"></div>
+            </div>
+            <button id="next-btn" style="display:none;">Next Question</button>
+        </div>
+
+        <div id="result-screen" style="display:none;">
+            <h2>Test Completed!</h2>
+            <div id="score-display"></div>
+            <button onclick="location.reload()">Take Another Test</button>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestions = [];
+        let currentIdx = 0;
+        let score = 0;
+
+        const payBtn = document.getElementById('pay-btn');
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const nextBtn = document.getElementById('next-btn');
+
+        payBtn.onclick = async () => {
+            payBtn.innerText = "Processing Payment...";
+            // Simulated Delay
+            setTimeout(async () => {
+                homeScreen.style.display = 'none';
+                quizScreen.style.display = 'block';
+                await fetchQuestions();
+            }, 1000);
+        };
+
+        async function fetchQuestions() {
+            try {
+                const response = await fetch('/generate-test', { method: 'POST' });
+                currentQuestions = await response.json();
+                displayQuestion();
+            } catch (e) {
+                alert("AI Busy. Please refresh and try again!");
+            }
+        }
+
+        function displayQuestion() {
+            const q = currentQuestions[currentIdx];
+            document.getElementById('q-number').innerText = currentIdx + 1;
+            document.getElementById('question-text').innerText = q.question;
+            
+            const optionsDiv = document.getElementById('options-list');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, q.answer, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, correct, btn) {
+            const allBtns = document.querySelectorAll('.opt-btn');
+            allBtns.forEach(b => b.disabled = true); // Stop more clicking
+
+            if (selected === correct) {
+                btn.style.background = "#2ecc71";
+                score++;
+            } else {
+                btn.style.background = "#e74c3c";
+            }
+            
+            nextBtn.style.display = 'block';
+        }
+
+        nextBtn.onclick = () => {
+            currentIdx++;
+            if (currentIdx < currentQuestions.length) {
+                displayQuestion();
+                nextBtn.style.display = 'none';
+            } else {
+                showResults();
+            }
+        };
+
+        function showResults() {
+            quizScreen.style.display = 'none';
+            const resScreen = document.getElementById('result-screen');
+            resScreen.style.display = 'block';
+            document.getElementById('score-display').innerHTML = `<h3>You scored ${score} out of ${currentQuestions.length}</h3>`;
+        }
+    </script>
+</body>
+</html>

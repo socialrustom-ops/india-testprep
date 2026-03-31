@@ -1,0 +1,8 @@
+body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding-top: 50px; }
+.container { background: white; width: 90%; max-width: 500px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+.price-badge { background: #6c5ce7; color: white; display: inline-block; padding: 5px 15px; border-radius: 20px; margin-bottom: 20px; font-weight: bold; }
+button { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+#pay-btn { background: #6c5ce7; color: white; font-weight: bold; }
+.opt-btn { background: #f8f9fa; color: #2d3436; border: 1px solid #dfe6e9; text-align: left; }
+.opt-btn:hover { background: #e1e5e9; }
+#next-btn { background: #2d3436; color: white; margin-top: 20px; }
